@@ -1,0 +1,11 @@
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\EducationalAssessment.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\EducationalAssessment.AssemblyInfoInputs.cache
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\EducationalAssessment.AssemblyInfo.cs
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\EducationalAssessment.csproj.CoreCompileInputs.cache
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\bin\Debug\net8.0\EducationalAssessment.deps.json
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\bin\Debug\net8.0\EducationalAssessment.dll
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\bin\Debug\net8.0\EducationalAssessment.pdb
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\EducationalAssessment.dll
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\refint\EducationalAssessment.dll
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\EducationalAssessment.pdb
+C:\Users\jones\TheEducatedGamer\backend\EducationalAssessment\obj\Debug\net8.0\ref\EducationalAssessment.dll

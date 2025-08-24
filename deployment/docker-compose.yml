@@ -1,0 +1,258 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  gamecenter-analytics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gamecenter-analytics
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - DOTNET_ENVIRONMENT=Production
+    volumes:
+      - ./data:/app/Data
+      - ./logs:/app/Logs
+      - ./config:/app/Config
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+---
+
+# Dockerfile
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS base
+WORKDIR /app
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY ["GameCenterAnalytics.csproj", "."]
+RUN dotnet restore "GameCenterAnalytics.csproj"
+COPY . .
+WORKDIR "/src"
+RUN dotnet build "GameCenterAnalytics.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "GameCenterAnalytics.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+
+# Create necessary directories
+RUN mkdir -p /app/Data /app/Logs /app/Config
+
+# Set permissions
+RUN chmod 755 /app/Data /app/Logs /app/Config
+
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "GameCenterAnalytics.dll"]
+
+---
+
+# .gitignore
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017 cache/options directory
+.vs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Data and logs
+Data/
+Logs/
+*.log
+
+# Sensitive configuration
+appsettings.Production.json
+*.key
+*.pem
+consent_records/
+player_data/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+---
+
+# README.md
+# GameCenter Analytics Engine
+
+A standalone analytics engine that integrates with Apple GameCenter to extract educational insights from gaming behavior.
+
+## Features
+
+- **Privacy-First**: COPPA/GDPR compliant with parental consent
+- **Learning Analytics**: 8 learning styles + behavioral pattern analysis
+- **Academic Predictions**: STEM aptitude, creativity, social skills
+- **Standardized Output**: Easy integration with existing systems
+- **Real-time Processing**: Live data collection and insight generation
+
+## Quick Start
+
+### Prerequisites
+
+- .NET 8.0 SDK
+- macOS/iOS device with GameCenter access
+- Valid Apple Developer account (for GameCenter integration)
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd gamecenter-analytics
+```
+
+2. Restore dependencies:
+```bash
+dotnet restore
+```
+
+3. Configure settings in `appsettings.json`
+
+4. Run the application:
+```bash
+dotnet run
+```
+
+### Docker Deployment
+
+1. Build the Docker image:
+```bash
+docker build -t gamecenter-analytics .
+```
+
+2. Run with Docker Compose:
+```bash
+docker-compose up -d
+```
+
+## Configuration
+
+Key configuration options in `appsettings.json`:
+
+- `RequireParentalConsent`: Enable/disable parental consent flow
+- `AnonymizeData`: Anonymize all stored player data
+- `DataRetentionDays`: How long to keep player data
+- `CollectSocialData`: Include social gaming patterns
+
+## Usage
+
+### Programmatic Usage
+
+```csharp
+// Initialize engine
+var config = new GameCenterAnalyticsEngine.EngineConfig();
+var engine = new GameCenterAnalyticsEngine(config);
+
+// Request access
+var success = await engine.RequestAccessAsync("parent@example.com");
+
+// Get insights
+var insights = await engine.GetPlayerInsightsAsync();
+
+// Export profile
+var profile = await engine.ExportPlayerProfileAsync();
+```
+
+### API Integration
+
+Export standardized player profiles for integration:
+
+```json
+{
+  "playerId": "anonymous_123",
+  "platform": "GameCenter", 
+  "learningStyleProfile": {
+    "dominantStyle": "Visual-Spatial",
+    "confidence": 0.85
+  },
+  "behaviorPatterns": {
+    "persistence": 0.78,
+    "creativity": 0.65
+  }
+}
+```
+
+## Privacy & Compliance
+
+- All data is anonymized by default
+- Parental consent required for minors
+- Automatic data deletion after retention period
+- COPPA and GDPR compliant
+- No personal data stored
+
+## Development
+
+### Building
+
+```bash
+dotnet build -c Release
+```
+
+### Testing
+
+```bash
+dotnet test
+```
+
+### Packaging
+
+```bash
+dotnet publish -c Release -o ./publish
+```
+
+## Integration Examples
+
+### Parent Dashboard Integration
+```csharp
+var insights = await engine.GetPlayerInsightsAsync();
+var parentReport = insights.GenerateParentReport("Child Name");
+await emailService.SendReportAsync(parentEmail, parentReport);
+```
+
+### Educator Tools Integration
+```csharp
+var profile = await engine.ExportPlayerProfileAsync();
+var recommendations = insights.GenerateEducatorRecommendations();
+await learningManagementSystem.UpdateStudentProfile(profile, recommendations);
+```
+
+## Support
+
+For technical support or integration questions, please contact the development team.
+
+## License
+
+Copyright (c) 2025 Platform Analytics Team. All rights reserved.
